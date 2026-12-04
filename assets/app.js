@@ -167,7 +167,7 @@ function renderVisualBranches() {
     if(nodeY!==pointerY)svg+='<path class="graph-pointer" d="M '+nodeX+' '+nodeY+' Q '+(nodeX+18)+' '+((nodeY+pointerY)/2)+' '+nodeX+' '+pointerY+'" stroke="'+branch.color+'"/>';
     const label=(name===model.current?'HEAD · ':'')+name;
     const tagWidth=Math.max(56,label.length*6.5+17);
-    svg+='<rect class="graph-ref" x="'+(nodeX+14)+'" y="'+(pointerY-11)+'" width="'+tagWidth+'" height="21" rx="8" fill="'+branch.color+'"/>';
+    svg+='<rect class="graph-ref" x="'+(nodeX+14)+'" y="'+(pointerY-11)+'" width="'+tagWidth+'" height="21" rx="8" fill="'+branch.color+'" stroke="'+branch.color+'"/>';
     svg+='<text class="graph-ref-label" x="'+(nodeX+22)+'" y="'+(pointerY+3)+'">'+esc(label)+'</text>';
   });
   svg+='</svg>';
