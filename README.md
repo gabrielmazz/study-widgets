@@ -1,35 +1,35 @@
 # Study Widgets
 
-Pequenos simuladores em HTML, CSS e JavaScript para estudar Git, GitHub, SSH e permissões Linux. Cada módulo funciona de forma independente e pode ser incorporado em uma página do Notion.
+Repositório de simuladores estáticos em HTML, CSS e JavaScript para estudar desenvolvimento. Os conteúdos ficam separados por assunto para facilitar a navegação e a inclusão de novos módulos.
 
-## Laboratórios
+## Organização
 
-- `git-conflicts/` — Current, Incoming, Both, edição manual e contexto de merge ou rebase.
-- `git-branches/` — checkout, criação de branches e novos commits.
-- `git-rebase/` — comparação entre merge, rebase e cherry-pick.
-- `git-staging/` — working tree, staging, commit, push e pull.
-- `ssh-authentication/` — geração e uso didático de chaves SSH.
-- `linux-permissions/` — calculadora interativa de permissões simbólicas e octais.
+- `git/` — quatro simuladores sobre conflitos, branches, integração de histórico e staging.
+- `ssh/` — autenticação por chaves SSH.
+- `linux/` — permissões de arquivos e comandos chmod.
+- `assets/` — estilos e interações compartilhados pelos módulos.
 
-## Publicar no GitHub Pages
-
-No repositório, abra **Settings → Pages**, escolha **Deploy from a branch**, selecione `main` e `/ (root)`, e salve. O arquivo `.nojekyll` mantém a publicação de arquivos estáticos direta.
+Cada módulo tem uma página inicial própria e cada simulador possui seu próprio `index.html`. Não há dependências, build ou chamadas a serviços externos.
 
 ## Incorporar no Notion
 
-No Notion, digite `/embed`, escolha **Embed** e cole o endereço do laboratório desejado. Ajuste a altura do bloco para caber no conteúdo.
+No Notion, digite `/embed`, escolha **Embed** e cole o endereço do simulador desejado. Ajuste a altura do bloco conforme necessário.
 
-Quando o Pages estiver publicado, os endereços serão:
+### Módulos
 
-- `https://gabrielmazz.github.io/study-widgets/`
-- `https://gabrielmazz.github.io/study-widgets/git-conflicts/`
-- `https://gabrielmazz.github.io/study-widgets/git-branches/`
-- `https://gabrielmazz.github.io/study-widgets/git-rebase/`
-- `https://gabrielmazz.github.io/study-widgets/git-staging/`
-- `https://gabrielmazz.github.io/study-widgets/ssh-authentication/`
-- `https://gabrielmazz.github.io/study-widgets/linux-permissions/`
+- [Git](https://gabrielmazz.github.io/study-widgets/git/)
+- [SSH](https://gabrielmazz.github.io/study-widgets/ssh/)
+- [Linux](https://gabrielmazz.github.io/study-widgets/linux/)
 
-## Desenvolvimento
+### Simuladores
 
-Não há dependências, build ou chamadas a serviços externos. Abra `index.html` localmente ou publique o conteúdo deste diretório em um host estático.
+- [Resolver conflitos](https://gabrielmazz.github.io/study-widgets/git/git-conflicts/)
+- [Branches e commits](https://gabrielmazz.github.io/study-widgets/git/git-branches/)
+- [Merge, rebase e cherry-pick](https://gabrielmazz.github.io/study-widgets/git/git-rebase/)
+- [Área de preparo](https://gabrielmazz.github.io/study-widgets/git/git-staging/)
+- [Autenticação SSH](https://gabrielmazz.github.io/study-widgets/ssh/ssh-authentication/)
+- [Permissões Linux](https://gabrielmazz.github.io/study-widgets/linux/linux-permissions/)
 
+## Publicação
+
+O GitHub Pages publica o conteúdo de `main` a partir da raiz. Para adicionar um módulo, crie sua pasta temática, inclua uma página de entrada e ligue os simuladores à página inicial.

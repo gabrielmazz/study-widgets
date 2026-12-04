@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Endereço atualizado — Study Widgets</title>
+  </head>
+  <body>
+    <p>Este simulador mudou de pasta. Você será levado ao novo endereço.</p>
+    <script>
+      const destinations = {
+        "git-conflicts": "git/git-conflicts",
+        "git-branches": "git/git-branches",
+        "git-rebase": "git/git-rebase",
+        "git-staging": "git/git-staging",
+        "ssh-authentication": "ssh/ssh-authentication",
+        "linux-permissions": "linux/linux-permissions"
+      };
+      const parts = location.pathname.split("/").filter(Boolean);
+      const oldRoute = parts.pop();
+      const basePath = "/" + parts.join("/") + "/";
+      location.replace(basePath + (destinations[oldRoute] || "") + "/");
+    </script>
+  </body>
+</html>

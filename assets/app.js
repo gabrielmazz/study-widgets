@@ -1,14 +1,31 @@
 const app = document.querySelector('#app');
 const page = app?.dataset.page || 'home';
-const widgets = [
-  ['git-conflicts','01','≋','Resolver conflitos','Compare o que já estava no ramo com o que está chegando.'],
-  ['git-branches','02','⑂','Branches e commits','Troque de ramo, crie uma linha de trabalho e faça commits.'],
-  ['git-rebase','03','↗','Merge, rebase e cherry-pick','Veja como cada operação organiza o histórico.'],
-  ['git-staging','04','▣','Área de preparo','Escolha arquivos, prepare um commit e sincronize o remoto.'],
-  ['ssh-authentication','05','⌁','Autenticação SSH','Entenda o caminho da chave pública e da chave privada.'],
-  ['linux-permissions','06','rwx','Permissões Linux','Monte permissões e descubra o valor octal do chmod.'],
+const homeHref = app?.dataset.home || './';
+const backHref = app?.dataset.back || homeHref;
+const categories = [
+  ['git','01','⑂','Git','Quatro simuladores para praticar branches, conflitos, histórico e fluxo de trabalho.','4 laboratórios'],
+  ['ssh','02','⌁','SSH','Entenda chaves e autenticação segura para acessar repositórios.','1 laboratório'],
+  ['linux','03','rwx','Linux','Explore permissões de arquivos e comandos chmod.','1 laboratório'],
 ];
-const info = {
+const modules = {
+  git: [
+    ['git-conflicts','01','≋','Resolver conflitos','Compare o que já estava no ramo com o que está chegando.'],
+    ['git-branches','02','⑂','Branches e commits','Troque de ramo, crie uma linha de trabalho e faça commits.'],
+    ['git-rebase','03','↗','Merge, rebase e cherry-pick','Veja como cada operação organiza o histórico.'],
+    ['git-staging','04','▣','Área de preparo','Escolha arquivos, prepare um commit e sincronize o remoto.'],
+  ],
+  ssh: [
+    ['ssh-authentication','01','⌁','Autenticação SSH','Entenda o caminho da chave pública e da chave privada.'],
+  ],
+  linux: [
+    ['linux-permissions','01','rwx','Permissões Linux','Monte permissões e descubra o valor octal do chmod.'],
+  ],
+};
+const categoryInfo = {
+  git: ['Git · módulo de estudo','Git','Branches, conflitos, histórico e fluxo de trabalho. Escolha uma prática para explorar o que acontece em cada operação.'],
+  ssh: ['SSH · módulo de estudo','SSH','Veja como as chaves SSH permitem autenticar sua conexão sem enviar a chave privada.'],
+  linux: ['Linux · módulo de estudo','Linux','Pratique permissões de arquivos e entenda como cada valor se transforma em chmod.'],
+};const info = {
   'git-conflicts':['Git · resolução','Quem escreveu cada lado?','Um conflito aparece quando duas alterações disputam o mesmo trecho. Separe os lados, escolha o resultado e veja como merge e rebase mudam os rótulos.','Leia de cima para baixo','<ul><li><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> abre o lado atual.</li><li><code>=======</code> divide as versões.</li><li><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> fecha o lado recebido.</li></ul><p class="callout">Depois de resolver, marque o arquivo como resolvido e conclua a operação.</p>'],
   'git-branches':['Git · linhas de trabalho','Uma branch é um ponteiro móvel.','Branches permitem trabalhar em uma linha separada sem apagar o histórico existente. Troque de ramo, crie outra ou registre um commit.','Pense em ponteiros','<ul><li>Uma branch aponta para o commit mais recente dela.</li><li><code>HEAD</code> indica a branch ativa.</li><li>Um commit novo avança o ponteiro atual.</li></ul><p class="callout">Crie <code>feature/login</code> e alterne entre ela e <code>main</code>.</p>'],
   'git-rebase':['Git · integrar histórico','Mesmo código, histórias diferentes.','Merge, rebase e cherry-pick integram trabalho de maneiras distintas. Selecione uma operação e acompanhe o que acontece com os commits.','Qual escolher?','<ul><li><strong>Merge:</strong> preserva os dois históricos e cria um commit de integração.</li><li><strong>Rebase:</strong> reaplica commits sobre uma base nova; os identificadores mudam.</li><li><strong>Cherry-pick:</strong> copia um commit específico.</li></ul><p class="callout">Evite reescrever commits que outras pessoas já usam.</p>'],
@@ -18,15 +35,29 @@ const info = {
 };
 let model = {};
 const esc = (v) => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function header() { return `<header class="site-header"><a class="brand" href="${page==='home'?'./':'../'}"><span class="brand-mark">sw</span><span>study widgets<small>caderno de tecnologia</small></span></a><div class="header-actions">${page!=='home'?'<a class="quiet-link" href="../">Início</a>':''}<button class="theme-button" data-action="theme" type="button">◐ <span>Tema</span></button></div></header>`; }
+function header() {
+  const isHub = page.endsWith('-hub');
+  const sideLink = page === 'home' ? '' : '<a class="quiet-link" href="' + (isHub ? homeHref : backHref) + '">' + (isHub ? 'Início' : 'Módulo') + '</a>';
+  return '<header class="site-header"><a class="brand" href="' + homeHref + '" aria-label="Study Widgets, início"><span class="brand-mark">sw</span><span>study widgets<small>caderno de tecnologia</small></span></a><div class="header-actions">' + sideLink + '<button class="theme-button" data-action="theme" type="button">◐ <span>Tema</span></button></div></header>';
+}
 function footer() { return '<footer class="site-footer"><span>Feito para aprender fazendo.</span><span>Git · GitHub · SSH · Linux</span></footer>'; }
 function home() {
-  const cards = widgets.map(([id,num,icon,title,desc]) => `<a class="widget-card" href="./${id}/"><div><div class="card-top"><span class="card-icon" aria-hidden="true">${icon}</span><span class="card-number">${num} / 06</span></div><h3>${title}</h3><p>${desc}</p></div><div class="card-arrow"><span>Abrir simulador</span><span>↗</span></div></a>`).join('');
-  app.innerHTML = `${header()}<main class="page"><section class="home-hero"><div><p class="eyebrow">Laboratório de estudo · versão interativa</p><h1>Entenda o que muda.<br><em>Veja o Git acontecer.</em></h1><p class="lede">Pequenos laboratórios para explorar Git, GitHub, SSH e Linux no seu ritmo. Clique, teste e acompanhe o resultado.</p></div><aside class="hero-visual"><span class="visual-label">Dentro de um conflito</span><div class="mini-commit"><i class="mini-node"></i><div class="mini-copy"><strong>Current · seu ramo</strong><span>String mensagem = "Versão atual";</span></div></div><div class="mini-line"></div><div class="mini-commit"><i class="mini-node incoming"></i><div class="mini-copy"><strong>Incoming · alteração recebida</strong><span>String mensagem = "Nova funcionalidade";</span></div></div><pre class="hero-code"><span class="current">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>\nString mensagem = "Versão atual";\n=======\n<span class="incoming">String mensagem = "Nova funcionalidade";</span></pre></aside></section><section><div class="section-heading"><h2>Escolha um laboratório</h2><p>Seis simuladores · sem instalação</p></div><div class="widget-grid">${cards}</div></section>${footer()}</main>`;
+  const cards = categories.map(function(c) {
+    return '<a class="widget-card" href="./' + c[0] + '/"><div><div class="card-top"><span class="card-icon" aria-hidden="true">' + c[2] + '</span><span class="card-number">' + c[5] + '</span></div><h3>' + c[3] + '</h3><p>' + c[4] + '</p></div><div class="card-arrow"><span>Abrir módulo</span><span>↗</span></div></a>';
+  }).join('');
+  app.innerHTML = header() + '<main class="page"><section class="home-hero"><div><p class="eyebrow">Laboratório de estudo · versão interativa</p><h1>Aprenda por módulos.<br><em>Explore sem pressa.</em></h1><p class="lede">Uma coleção de laboratórios para estudar Git, GitHub, SSH e Linux. Cada assunto tem sua própria pasta e seus simuladores independentes.</p></div><aside class="hero-visual"><span class="visual-label">Um repositório, vários temas</span><div class="mini-commit"><i class="mini-node"></i><div class="mini-copy"><strong>git/</strong><span>Conflitos · branches · histórico · staging</span></div></div><div class="mini-line"></div><div class="mini-commit"><i class="mini-node incoming"></i><div class="mini-copy"><strong>ssh/ &nbsp; linux/</strong><span>Autenticação · permissões</span></div></div><pre class="hero-code"><span class="current">study-widgets/</span><br>├── git/<br>├── ssh/<br>└── linux/</pre></aside></section><section><div class="section-heading"><h2>Escolha um módulo</h2><p>Três áreas · seis simuladores</p></div><div class="widget-grid">' + cards + '</div></section>' + footer() + '</main>';
+}
+function category(slug) {
+  const meta = categoryInfo[slug];
+  const items = modules[slug] || [];
+  const cards = items.map(function(w) {
+    return '<a class="widget-card" href="./' + w[0] + '/"><div><div class="card-top"><span class="card-icon" aria-hidden="true">' + w[2] + '</span><span class="card-number">' + w[1] + ' / ' + String(items.length).padStart(2,'0') + '</span></div><h3>' + w[3] + '</h3><p>' + w[4] + '</p></div><div class="card-arrow"><span>Abrir simulador</span><span>↗</span></div></a>';
+  }).join('');
+  app.innerHTML = header() + '<main class="page tool-page"><a class="back-link" href="' + homeHref + '">← Voltar aos módulos</a><section class="tool-heading"><p class="eyebrow">' + meta[0] + '</p><h1>' + meta[1] + '</h1><p class="lede">' + meta[2] + '</p></section><section><div class="section-heading"><h2>Laboratórios deste módulo</h2><p>' + items.length + (items.length === 1 ? ' simulador' : ' simuladores') + '</p></div><div class="widget-grid">' + cards + '</div></section>' + footer() + '</main>';
 }
 function shell(id, body) {
   const [eyebrow,title,intro,note,noteBody] = info[id];
-  app.innerHTML = `${header()}<main class="page tool-page"><a class="back-link" href="../">← Voltar aos simuladores</a><section class="tool-heading"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="lede">${intro}</p></section><div class="tool-layout"><section class="panel"><div class="panel-pad">${body}</div></section><aside class="note-panel"><h3>${note}</h3>${noteBody}</aside></div>${footer()}</main>`;
+  app.innerHTML = header() + '<main class="page tool-page"><a class="back-link" href="' + backHref + '">← Voltar ao módulo</a><section class="tool-heading"><p class="eyebrow">' + eyebrow + '</p><h1>' + title + '</h1><p class="lede">' + intro + '</p></section><div class="tool-layout"><section class="panel"><div class="panel-pad">' + body + '</div></section><aside class="note-panel"><h3>' + note + '</h3>' + noteBody + '</aside></div>' + footer() + '</main>';
 }
 function initTool() {
   if (page === 'git-conflicts') {
@@ -88,7 +119,7 @@ function updatePermissions() {
   app.querySelector('#chmod-command').textContent=`chmod ${octal.join('')} ${dir?'meu-diretorio/':'arquivo.txt'}`;
   app.querySelector('#perm-explanation').textContent=roles.map((role,i)=>`${['Proprietário','Grupo','Outros'][i]}: ${perms.filter(([key])=>app.querySelector(`[data-perm="${role}-${key}"]`).checked).map(([key])=>({r:'ler',w:'escrever',x:dir?'acessar':'executar'}[key])).join(', ')||'nenhuma permissão'}`).join('. ')+'.';
 }
-if(page==='home') home(); else initTool();
+if(page==='home') home(); else if(page.endsWith('-hub')) category(page.replace('-hub','')); else initTool();
 if(localStorage.getItem('study-widgets-theme')==='dark') document.body.dataset.theme='dark';
 document.addEventListener('click',event=>{
   const b=event.target.closest('[data-action]'); if(!b||!app.contains(b)) return;
