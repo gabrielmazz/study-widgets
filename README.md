@@ -4,7 +4,7 @@ Repositório de simuladores estáticos em HTML, CSS e JavaScript para estudar de
 
 ## Organização
 
-- `git/` — quatro simuladores sobre conflitos, branches, integração de histórico e staging.
+- `git/` — cinco simuladores sobre conflitos, branches, integração de histórico e staging.
 - `ssh/` — autenticação por chaves SSH.
 - `linux/` — permissões de arquivos e comandos chmod.
 - `assets/` — estilos e interações compartilhados pelos módulos.
@@ -25,6 +25,7 @@ No Notion, digite `/embed`, escolha **Embed** e cole o endereço do simulador de
 
 - [Resolver conflitos](https://gabrielmazz.github.io/study-widgets/git/git-conflicts/)
 - [Branches e commits](https://gabrielmazz.github.io/study-widgets/git/git-branches/)
+- [Criar branches em desenho](https://gabrielmazz.github.io/study-widgets/git/git-branch-creation/)
 - [Merge, rebase e cherry-pick](https://gabrielmazz.github.io/study-widgets/git/git-rebase/)
 - [Área de preparo](https://gabrielmazz.github.io/study-widgets/git/git-staging/)
 - [Autenticação SSH](https://gabrielmazz.github.io/study-widgets/ssh/ssh-authentication/)

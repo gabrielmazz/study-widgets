@@ -187,6 +187,25 @@ textarea { min-height: 110px; resize: vertical; font: 11px/1.6 'DM Mono', monosp
 .branch-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; margin-top: 12px; }
 .branch-controls input { min-width: 0; }
 .branch-state { margin-top: 13px; padding: 12px; border-radius: 10px; background: var(--code); color: var(--code-ink); font: 11px/1.7 'DM Mono', monospace; }
+.graph-scroll { overflow: auto; padding: 10px; border-radius: 13px; background: var(--surface-soft); }
+.branch-svg { display: block; max-width: none; }
+.graph-lane { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
+.graph-lane-label { font: 600 11px 'DM Mono', monospace; }
+.graph-edge { fill: none; stroke-width: 3; stroke-linecap: round; opacity: .88; }
+.graph-pointer { fill: none; stroke-width: 2; stroke-dasharray: 3 3; opacity: .78; }
+.graph-commit-id { fill: var(--ink); font: 600 8px 'DM Mono', monospace; }
+.graph-commit-message { fill: var(--muted); font: 9px 'DM Mono', monospace; }
+.graph-ref { fill-opacity: .14; stroke-width: 1; }
+.graph-ref-label { font: 600 9px 'DM Mono', monospace; }
+.diagram-summary { margin: 9px 0 12px; color: var(--muted); font: 10px 'DM Mono', monospace; }
+.branch-sim-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.branch-sim-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+.branch-sim-card > strong { display: block; margin-bottom: 9px; font-size: 11px; }
+.branch-sim-inputs { display: grid; grid-template-columns: minmax(0,1fr) minmax(110px,.8fr); gap: 7px; align-items: center; }
+.branch-sim-card input, .branch-sim-card select { min-width: 0; font-size: 11px; }
+.branch-sim-inputs .action-button { grid-column: 1 / -1; }
+.branch-sim-inputs select:only-of-type { grid-column: 1 / -1; }
+.branch-sim-card button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
 .file-list { display: grid; gap: 8px; }
 .file-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .file-row input { accent-color: var(--green); width: 16px; height: 16px; }
@@ -256,6 +275,8 @@ textarea { min-height: 110px; resize: vertical; font: 11px/1.6 'DM Mono', monosp
   .tool-heading h1 { font-size: 36px; }
   .panel-pad, .note-panel { padding: 15px; }
   .flow-columns { grid-template-columns: 1fr; }
+  .branch-sim-controls { grid-template-columns: 1fr; }
+  .branch-sim-inputs { grid-template-columns: minmax(0,1fr) minmax(100px,.8fr); }
   .flow-column { min-height: 58px; }
   .strategy-grid { grid-template-columns: 1fr; }
   .permission-table { grid-template-columns: minmax(78px,1fr) repeat(3,minmax(50px,.6fr)); gap: 4px; }
